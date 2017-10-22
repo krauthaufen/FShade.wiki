@@ -21,13 +21,13 @@ Note that FShade treats all double precision types as single precision types for
 FShade uses the vector-, matrix-types from [Aardvark.Base](https://github.com/aardvark-platform/aardvark.base) to represent their GPU counterparts which are mapped to GLSL using the following scheme.
 
 
-| GLSL              | F#                                        |
-| ----------------- | ----------------------------------------- |
-| ```vec[N]```          | ```V[N]d```, ```V[N]f```                          |
+| GLSL                  | F#                                        |
+| --------------------- | ----------------------------------------- |
+| ```vec[N]```          | ```V[N]d```, ```V[N]f```                  |
 | ```dvec[N]```         |                                           |
-| ```ivec[N]```         | ```V[N]i```                                   |
-| ```uvec[N]```         | ```C[N]ui```                                  |
-| ```mat[N]x[M]```      | ```M[N][M]d```, ```M[N][M]f```                    |
+| ```ivec[N]```         | ```V[N]i```                               |
+| ```uvec[N]```         | ```C[N]ui```                              |
+| ```mat[N]x[M]```      | ```M[N][M]d```, ```M[N][M]f```            |
 | ```dmat[N]x[M]```     |                                           |
 
 Note that Aardvark.Base defines matrices to be row-major whereas GLSL defines them to be column-major. This problem can be circumvented using a special FShade option ```reverseMatrixLogic``` in the GLSL assembler that adapts all affected operations involving a matrix to expect row-major matrices. That way the shader inputs can be filled with row-major matrices resulting in the desired behaviour.

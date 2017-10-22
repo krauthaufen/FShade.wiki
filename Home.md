@@ -4,4 +4,4 @@ The wiki is currently work in progress.
 
 ## Pages so far
 
-[Types](https://github.com/krauthaufen/FShade/wiki/Types)
+[Types](Types)

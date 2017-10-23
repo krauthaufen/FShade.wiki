@@ -9,5 +9,5 @@ FShade is neatly integrated into [Aardvark.Rendering](https://github.com/aardvar
 ## Pages so far
 
 [Types](Types)
-
+[Semantics & Composition](Semantics-&-Composition)
 

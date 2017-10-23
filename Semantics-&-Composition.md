@@ -16,7 +16,7 @@ These semantic annotations are used for two different things by FShade:
 1. Some special semantics are associated with system values (e.g. Position or some other system intrinsics)
 2. The composition works by binding semantics together.
 
-# Shaders
+# Shader Compostion
 The ```compose``` function works by chaining two shaders together sequentially (using the left outputs as inputs for the right). A little example illustrates the process.
 Consider the following abstract shader ABIs
 ![shaders](img/shader21.png)
@@ -32,7 +32,7 @@ Several things can be seen here:
 As this example illustrates FShade needs to be able to **pass** values through shaders which is relatively easy for vertex and fragment shaders but can be hard (or even impossible) for geometry or tessellation shaders.
 FShade provides constructs that allow that kind of value-passing which will be described in more detail later on. For the moment let's just assume that these things just work and FShade takes care of all the parameter passing.
 
-# Effects
+# Effect Composition
 TODO: composition for whole Effects
 
 # Linking

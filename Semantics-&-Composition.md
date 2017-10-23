@@ -30,7 +30,7 @@ Several things can be seen here:
 3. *B* expects a kind which is not produced by *A* so it gets passed from the input directly to *B*
 
 As this example illustrates FShade needs to be able to **pass** values through shaders which is relatively easy for vertex and fragment shaders but can be hard (or even impossible) for geometry or tessellation shaders.
-FShade provides constructs that allow that kind of value-passing which will be described in more detail later on. For the moment let's just assume that these things just work and FShade takes care of all the parameter passing.
+FShade provides constructs that allow that kind of value-passing which will be described in more detail later on. For the moment let's assume that these things just work and FShade takes care of all the parameter passing.
 
 # Effect Composition
 TODO: composition for whole Effects

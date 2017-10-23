@@ -35,5 +35,8 @@ FShade provides constructs that allow that kind of value-passing which will be d
 # Effects
 TODO: composition for whole Effects
 
+# Linking
+TODO: linking Effects makes their inputs dense
+
 # Tools
 TODO: SourceVertexIndex, etc.

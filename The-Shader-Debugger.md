@@ -1,12 +1,12 @@
 The shader debugger lets you interactively edit FShade shaders in your Aardvark application.
 
 ## How to use
-Add a package reference to `FShade.Debug` and call `FShade.Debug.ShaderDebugger.attach()` at the start of your program. In the console you will see all projects that have been located by the debugger. Once the debugger has been attached any effects, raytracing effects, and compute shaders that are created will be registered for on-the-fly editing.
+Add a package reference to `FShade.Debug` and call `FShade.Debug.ShaderDebugger.attach()` at the start of your program. In the console you will see all projects that have been located by the debugger. Once the debugger has been attached, any effects, raytracing effects, and compute shaders that are created will be registered for on-the-fly editing.
 
 When you modify any file of a project that contains a registered shader, the project will be recompiled automatically. Once the build has completed successfully, every affected shader will be updated and reinjected into your application.
 
 ## Limitations
-* Only individual shaders can be modified on the fly, effect compositions are fixed. For example, if you compose an effect from `shaderA`, `shaderB`, and `shaderC` via `Effect.compose` or `Sg.shader`, you will not be able to change that composition afterwards. Only, the individual shaders `shaderA`, `shaderB`, and `shaderC` can be edited. The same holds true for raytracing effects.
+* Only individual shaders can be modified on the fly, effect compositions are fixed. For example, if you compose an effect from `shaderA`, `shaderB`, and `shaderC` via `Effect.compose` or `Sg.shader`, you will not be able to change that composition afterwards. Only the individual shaders `shaderA`, `shaderB`, and `shaderC` can be edited. The same holds true for raytracing effects.
 * The F# compiler is painfully slow, so dependencies between projects are disregarded. Changes in files of a project will be ignored even if their values are used in shaders of another project. This avoids long rebuild chains and minimizes the time required for recompilation. If you develop a complex shader, it may be reasonable to (temporarily) move it to a small separate project to reduce compilation times even further.
 * Symbol files (*.pdb) are used to determine the original location of the shaders. If you use shaders from a Nuget package, the paths in the accompanying symbol files will probably be invalid for your machine. In this case, registration will fail with a warning:
   > WARNING: Cannot find shader definition for D:\a\aardvark.rendering\aardvark.rendering\src\Aardvark.Rendering\Effects\Default\Impl\SgColor.fs (10,12).
